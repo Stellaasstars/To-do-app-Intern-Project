@@ -6,19 +6,29 @@ import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todosIds, setTodosIds] = useState([]);
+  const [todoMap, setTodoMap] = useState({});
 
   return (
-    <div className='flex flex-col justify-center items-center min-h-screen'>
-      <div className = "font-orbitron font-bold text-5xl">To Do App</div>
+    <div className='min-h-screen bg-slate-100 px-4 py-10 text-slate-950'>
+      <main className="mx-auto flex w-full max-w-2xl flex-col items-center">
+      <div className = "font-orbitron text-center text-4xl font-bold tracking-wide text-slate-900 sm:text-5xl">To Do App</div>
+      <p className="mt-3 text-center text-sm font-medium text-slate-500">Plan the day, clear the noise.</p>
       <Form 
-      setTodos = {setTodos}
+      setTodosIds = {setTodosIds}
+      setTodoMap = {setTodoMap}
       />
-      <List todos = {todos}
-      setTodos={setTodos} />
+      <List 
+      todosIds = {todosIds}
+      todoMap = {todoMap}
+      setTodosIds = {setTodosIds}
+      setTodoMap = {setTodoMap}
+      />
       <ToastContainer />
+      </main>
     </div>
   );
 }
 
 export default App;
+

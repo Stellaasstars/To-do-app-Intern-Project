@@ -2,40 +2,43 @@ import React from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
-const Form = ({ setTodos }) => {
+const Form = ({ setTodosIds, setTodoMap }) => {
   const [input, setInput] = useState("");
-
+  
   const handleAdd = (e) => {
+      e.preventDefault();
+    const id = Date.now();
     const newTodo = {
-      id: Date.now(),
+      id: id,
       text: input,
       completed: false,
     };
-
-    e.preventDefault();
+  
     // // practical
-    setTodos((prev) => [...prev, newTodo]);
+    setTodosIds((prev) => [...prev, newTodo.id]);
+    setTodoMap((prev) => ( { ...prev, [newTodo.id]: newTodo }));
     setInput("");
 
     toast.success("Task added!");
+    
   };
 
   return (
-    <div>
-      <form name="form" className="flex gap-2 mt-10" onSubmit={handleAdd}>
+    <div className="mt-8 w-full">
+      <form name="form" className="flex w-full flex-col gap-3 rounded-lg border border-white/70 bg-white p-3 shadow-sm sm:flex-row" onSubmit={handleAdd}>
         <input
           id="todo-input"
           placeholder="Add your task"
-          className="border-2"
+          className="min-h-12 flex-1 rounded-md border border-slate-200 bg-slate-50 px-4 text-base text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-100"
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
         <button
           type="submit"
-          className="border-2 border-black bg-blue-950 text-white p-3"
+          className="min-h-12 rounded-md bg-cyan-600 px-6 font-bold text-white shadow-sm transition hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-200"
         >
-          add
+          Add
         </button>
       </form>
     </div>
