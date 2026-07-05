@@ -1,5 +1,6 @@
 import React from "react";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const Form = ({ setTodos }) => {
   const [input, setInput] = useState("");
@@ -15,12 +16,16 @@ const Form = ({ setTodos }) => {
     // // practical
     setTodos((prev) => [...prev, newTodo]);
     setInput("");
+
+    toast.success("Task added!");
   };
 
   return (
     <div>
-      <form className="flex gap-2 mt-10" onSubmit={handleAdd}>
+      <form name="form" className="flex gap-2 mt-10" onSubmit={handleAdd}>
         <input
+          id="todo-input"
+          placeholder="Add your task"
           className="border-2"
           type="text"
           value={input}
