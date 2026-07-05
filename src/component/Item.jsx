@@ -1,20 +1,9 @@
 import React from 'react'
 
 import { useState } from 'react';
+import {toast} from "react-toastify";
 
-const Item = ({setTodos, todo , editingId, setEditingId, editText, setEditText}) => {
-  
-
-  const handleDeleteTask = (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this task?",
-    );
-    if (!confirmDelete) return;
-
-    setTodos((prev) => {
-      return prev.filter((todo) => todo.id !== id);
-    });
-  };
+ const Item = ({setTodos, todo , editingId, setEditingId, editText, setEditText,setTodoToDelete}) => {
 
   const handleToggleComplete = (id) => {
     setTodos((prev) => {
@@ -50,6 +39,7 @@ const Item = ({setTodos, todo , editingId, setEditingId, editText, setEditText})
     });
     setEditingId(null);
     setEditText("");
+    toast.success("Task updated!");
   };
 
   return (
@@ -83,7 +73,7 @@ const Item = ({setTodos, todo , editingId, setEditingId, editText, setEditText})
 
             <div className="flex gap-3">
               <button
-                onClick={() => handleDeleteTask(todo.id)}
+                onClick={() => setTodoToDelete(todo)}
                 className="border-2 border-black bg-red-800 text-yellow-100 p-1"
               >
                 Delete
@@ -98,7 +88,6 @@ const Item = ({setTodos, todo , editingId, setEditingId, editText, setEditText})
             </div>
           </div>
         </div>
-      
     </div>
   );
 };

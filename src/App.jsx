@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import Form from './component/Form';
 import List from './component/List';
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -14,6 +16,7 @@ function App() {
       />
       <List todos = {todos}
       setTodos={setTodos} />
+      <ToastContainer />
     </div>
   );
 }
