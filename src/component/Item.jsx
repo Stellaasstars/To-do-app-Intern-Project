@@ -56,14 +56,14 @@ const Item = ({
             />
 
             <span
-              className={todo.completed ? "min-w-0 flex-1 wrap-break-words text-slate-400 line-through" : "min-w-0 flex-1 break-words text-slate-800"}
+              className={todo.completed ? "min-w-0 flex-1 wrap-break-words text-slate-400 line-through" : "min-w-0 flex-1 wrap-break-words text-slate-800"}
             >
               {editingId === todo.id ? (
                 <input
                   type="text"
                   value={editText}
                   onChange={(e) => setEditText(e.target.value)}
-                  className="w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+                  className="w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900  focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 />
               ) : (
                 todo.text
