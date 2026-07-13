@@ -4,13 +4,21 @@ import { toast } from "react-toastify";
 
 const Form = ({ setTodosIds, setTodoMap }) => {
   const [input, setInput] = useState("");
+
   
   const handleAdd = (e) => {
       e.preventDefault();
+      const trimmedInput = input.trim();
+
+  if (!trimmedInput) {  
+    toast.error("Please enter a task!");
+    return;
+  }
+  
     const id = Date.now();
     const newTodo = {
       id: id,
-      text: input,
+      text: trimmedInput,
       completed: false,
     };
   

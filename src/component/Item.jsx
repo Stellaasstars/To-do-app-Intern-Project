@@ -29,6 +29,13 @@ const Item = ({
   };
 
   const handleSaveEdit = () => {
+    const trimmedEditText = editText.trim();
+
+    if (!trimmedEditText) {
+      toast.error("Please enter a task!");
+      return;
+    }
+
     setTodoMap((prev) => ({
       ...prev,
 
